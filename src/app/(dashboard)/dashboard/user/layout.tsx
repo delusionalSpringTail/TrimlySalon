@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { ROLE_META, normalizeRole } from "../../_components/nav-config";
 
 function GuardSkeleton() {
@@ -21,6 +21,7 @@ function GuardSkeleton() {
 }
 
 async function UserGuard({ children }: { children: React.ReactNode }) {
+  const auth = await getAuth();
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) redirect("/login?callbackUrl=/dashboard/user");
 

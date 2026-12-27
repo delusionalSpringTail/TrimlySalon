@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { headers } from "next/headers";
 import { unstable_rethrow } from "next/navigation";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 
 export interface ServerSession {
   session: {
@@ -39,6 +39,7 @@ export const getServerSession = cache(
     }
 
     try {
+      const auth = await getAuth();
       const data = await auth.api.getSession({
         headers: headerStore,
       });
